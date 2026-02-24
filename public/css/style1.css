@@ -1,0 +1,186 @@
+/* --- GLOBAL RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+body { background: #fdeac1; overflow-x: hidden; }
+
+/* --- HEADER FIX (PREVENTS PURPLE LINKS) --- */
+.olive-navbar { background: #616e45; padding: 15px 50px; color: white; display: flex; align-items: center; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1400px; margin: 0 auto; }
+.logo-text { font-family: 'Playfair Display', serif; font-size: 28px; color: white !important; text-decoration: none; }
+.nav-right-links { display: flex; align-items: center; gap: 20px; }
+.nav-right-links a, .nav-right-links a:visited { color: white !important; text-decoration: none !important; font-size: 14px; }
+
+/* --- HOME PAGE ONLY STYLES --- */
+.hero { 
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/pictures/home.jpg') center/cover;
+    height: 500px; margin: 20px 40px; border-radius: 30px; display: flex; 
+    align-items: center; padding: 60px; color: white;
+}
+.hero h1 { font-size: 55px; font-family: 'Playfair Display', serif; }
+
+.section-container { margin: 60px 0; }
+.section-title { text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; color: #333; }
+
+.slider-wrapper { display: flex; align-items: center; position: relative; padding: 0 50px; }
+.cards-slider { display: flex; gap: 25px; overflow-x: auto; scroll-behavior: smooth; padding: 20px 0; width: 100%; }
+.cards-slider::-webkit-scrollbar { display: none; }
+
+.card { 
+    min-width: 300px; background: white; border-radius: 20px; padding: 15px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center;
+}
+.card-img-container { width: 100%; height: 420px; border-radius: 15px; overflow: hidden; margin-bottom: 15px; }
+.card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+.view-btn { 
+    background: #616e45; color: white; border: none; width: 100%;
+    padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+}
+.slide-btn { 
+    background: #616e45; color: white; border: none; width: 50px; height: 50px; 
+    border-radius: 50%; cursor: pointer; z-index: 10; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+}
+/* --- RESET & VARIABLES --- */
+        :root {
+            --bg-body: #fae190; 
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: var(--font-sans);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        .content-area {
+            display: grid;
+            grid-template-columns: 280px 1fr; /* Sidebar width */
+            gap: 30px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar { background: white; padding: 20px; border-radius: 15px; height: fit-content; }
+        .sidebar-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+
+        /* --- PRODUCT GRID (THE 3-COLUMN FIX) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* FORCES 3 COLUMNS */
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex; /* Resetting any column behavior */
+            flex-direction: column;
+        }
+        
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        .card-img-container {
+            width: 100%;
+            height: 400px; /* This makes the images tall like your original design */
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info h4 { font-family: var(--font-serif); font-size: 18px; margin-bottom: 5px; }
+        .price-row { font-weight: 700; color: #616e45; margin-top: 5px; display: flex; justify-content: space-between; }
+        
+        /* --- HERO & FILTERS --- */
+        .hero { display: grid; grid-template-columns: 1.5fr 1fr 1fr; height: 350px; gap: 2px; margin-bottom: 20px; }
+        .hero-item img { width: 100%; height: 100%; object-fit: cover; }
+        .filter-bar { background: #ac4254; color: white; padding: 15px 40px; display: flex; justify-content: space-between; }
+
+        /*donation*/
+.material-symbols-outlined{
+    color: white;
+  }
+  
+  .donation-section {
+    padding: 60px 20px;
+    background: #fae190;
+    text-align: center;
+  }
+  
+  .donation-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    color: #666;
+    margin-bottom: 40px;
+  }
+  
+  .donation-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+  }
+  
+  .donation-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: transform 0.3s;
+  }
+  
+  .donation-card:hover {
+    transform: translateY(-6px);
+  }
+  
+  .donation-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+  
+  .donation-card p {
+    margin: 6px 0;
+    color: #555;
+    font-size: 14px;
+  }
+  
+  .donation-card span {
+    font-weight: bold;
+  }
+  
+  .donation-card button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #ac4254;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .donation-card button:hover {
+    background: #e0484d;
+  }
+  

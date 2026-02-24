@@ -1,0 +1,163 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. DESIGN TOKENS (Extracted from your images) --- */
+        :root {
+            --bg-cream: #F5F3EB;       /* Warm background base */
+            --card-white: #FFFFFF;     /* White for cards/sections */
+            --sage-text: #5c6e31;      /* Logo and accent color */
+            --olive-btn: #9D8B65;      /* The 'Join Waitlist' button color */
+            --text-dark: #3E3C38;      /* Primary text */
+            --text-grey: #757575;      /* Secondary text */
+            --border-light: #E5E3DC;   /* Subtle borders */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+
+      
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            background:#5c6e31;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--card-white);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+.city
+{
+    color: white;
+}
+
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #ffffff;
+}
+nav > a:hover {
+    
+    text-decoration: underline;
+}
+
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="brand">
+                <i class="fa-solid fa-leaf"></i> preloved.
+            </div>
+            <div class="city">Select City
+                <select name="city" id="city">
+                <option value="  " selected>  </option>
+                <option value="luck">Lucknow</option>
+                <option value="kan">Kanpur</option> </select>
+             </div>
+             <nav>
+                <span class="material-symbols-outlined">
+                    search
+                    </span>
+                    <span class="material-symbols-outlined">
+                        favorite
+                        </span>
+                <a href="/preloved/home">Home</a>
+                <a href="/preloved/login">Login</a>
+                <a href="/preloved/cart">Cart</a>
+            </nav>
+           
+        </div>
+    </header>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preloved Marketplace</title>
+    <link rel="stylesheet" href="/css/style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+     
+    </style></head>
+<body>
+<nav class="olive-navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a href="/preloved" class="logo-text">
+                <i class="fa-solid fa-leaf"></i> preloved<span>.</span>
+            </a>
+            <div class="nav-city">
+                <select>
+                    <option>Lucknow</option>
+                    <option>Delhi</option>
+                    <option>Mumbai</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-search-section">
+            <form action="/search" method="GET" class="search-box-enhanced">
+                <input type="text" name="query" placeholder="SEARCH FOR CLOTHES...">
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+
+        <div class="nav-right-links">
+            <a href="/preloved">Home</a>
+            <a href="/preloved/login">Login</a>
+            <a href="/preloved/wishlist"><i class="fa-regular fa-heart"></i></a>
+            <a href="/preloved/cart"><i class="fa-solid fa-bag-shopping"></i></a>
+        </div>
+    </div>
+</nav>

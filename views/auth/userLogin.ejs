@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Login | PRELOVED </title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+<style>
+
+*{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+
+body {
+    background-color: #fdeac1;
+    min-height: 100vh;
+}
+
+/* Login Section */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.login-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.login-card h2 {
+    color: #080808;
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: #070707;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #5c6e31;
+}
+
+/* Options */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.options a {
+    text-decoration: none;
+    color: #5c6e31;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #5c6e31;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #8E9C6C;
+}
+
+/* Signup text */
+.signup-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.signup-text a {
+    color: #8E9C6C;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+/* header*/
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            background:#5c6e31;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #ffffff;
+}
+nav > a:hover {
+    
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="brand">
+                <i class="fa-solid fa-leaf"></i> preloved.
+            </div>
+         
+             <nav>
+               
+                <a href="/preloved/home">Home</a>
+               
+                
+            </nav>
+           
+        </div>
+    </header>
+   
+<!-- Login Section -->
+<section class="login-section">
+    <div class="login-card">
+        <h2>Welcome!</h2>
+        <p>Login to rent & earn</p>
+
+        <form>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="/preloved/forgot">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <p class="signup-text">
+                Don’t have an account?
+                <a href="/preloved/signup">Sign up</a>
+            </p>
+        </form>
+    </div>
+</section>
+<%- include("../user/partials/footer") %>
+</body>
+</html>

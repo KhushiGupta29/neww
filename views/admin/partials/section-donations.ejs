@@ -1,0 +1,103 @@
+<div id="donations-section" class="section-view d-none">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Upcoming Donation Drives</h3>
+
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#donationModal">
+      <i class="fas fa-plus"></i> New Drive
+    </button>
+  </div>
+
+  <!-- UPCOMING DRIVES (CARDS) -->
+  <% if (drives.length === 0) { %>
+    <p class="text-muted text-center">No upcoming donation drives.</p>
+  <% } else { %>
+    <div class="row">
+      <% drives.forEach(drive => { %>
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+              <h5 class="card-title"><%= drive.title %></h5>
+
+              <p class="card-text"><%= drive.description %></p>
+
+              <p class="mb-1">📍 <%= drive.location %></p>
+              <p class="mb-1">
+                📅 Drive Date: <%= drive.driveDate.toDateString() %>
+              </p>
+
+              <% if (drive.lastDateToRegister) { %>
+                <p class="mb-2">
+                  ⏳ Register by: <%= drive.lastDateToRegister.toDateString() %>
+                </p>
+              <% } %>
+
+              <div class="d-flex gap-2 mt-3">
+                <a href="<%= drive.googleFormLink %>" target="_blank" class="btn btn-success btn-sm">
+                  Open Google Form
+                </a>
+
+                <form method="POST" action="/preloved/admin/donations/<%= drive._id %>?_method=DELETE">
+                  <button class="btn btn-danger btn-sm">
+                    Delete
+                  </button>
+                </form>
+                  <form method="GET" action="/preloved/admin/donations/<%= drive.id %>/edit" >
+                    <button class="btn btn-success btn-sm">
+                    Edit
+                    </button>
+                  </form>
+                    <form method="GET" action="/preloved/admin/donations/show/<%= drive._id %>" >
+                      <button class="btn btn-success btn-sm">
+                     View
+                      </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <!-- ALL DRIVES TABLE -->
+  <h3 class="mt-5 mb-3">All Drives</h3>
+
+  <div class="table-responsive table-container">
+    <table class="table table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Drive Name</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% drives.forEach(drive => { %>
+          <tr>
+            <td><%= drive.title %></td>
+            <td><%= drive.driveDate.toDateString() %></td>
+            <td><%= drive.location %></td>
+            <td>
+              <span class="badge bg-primary text-capitalize">
+                <%= drive.status %>
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary">
+                Edit
+              </button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</div>

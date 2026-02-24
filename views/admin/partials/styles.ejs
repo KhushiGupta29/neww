@@ -1,0 +1,111 @@
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #ecf0f1;
+        --accent-color: #3498db;
+    }
+  
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+    }
+  
+    .sidebar {
+        height: 100vh;
+        background-color: var(--primary-color);
+        color: white;
+        position: fixed;
+        width: 250px;
+        padding-top: 20px;
+        transition: all 0.3s;
+        z-index: 1000;
+    }
+  
+    .sidebar-brand {
+        padding: 15px 25px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin-bottom: 20px;
+        font-family: 'Georgia', serif;
+    }
+  
+    .sidebar a {
+        padding: 15px 25px;
+        text-decoration: none;
+        font-size: 1.1rem;
+        color: #bdc3c7;
+        display: block;
+        transition: 0.3s;
+    }
+  
+    .sidebar a:hover, .sidebar a.active {
+        color: white;
+        background-color: rgba(255,255,255,0.1);
+        border-left: 4px solid var(--accent-color);
+    }
+  
+    .sidebar i {
+        width: 30px;
+    }
+  
+    .content {
+        margin-left: 250px;
+        padding: 20px;
+    }
+  
+    .stat-card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+  
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+  
+    .card-icon {
+        font-size: 2.5rem;
+        opacity: 0.8;
+    }
+  
+    .table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+    }
+  
+    .status-badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+  
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 70px;
+        }
+        .sidebar span, .sidebar-brand span {
+            display: none;
+        }
+        .content {
+            margin-left: 70px;
+        }
+        .sidebar-brand {
+            font-size: 1rem;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .sidebar a {
+            text-align: center;
+            padding: 15px 0;
+        }
+        .sidebar i {
+            width: auto;
+        }
+    }
+  </style>
+  

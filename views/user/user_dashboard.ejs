@@ -1,0 +1,447 @@
+<%- include('partials/header') %>
+
+<style>
+  /* ─── SIDEBAR OVERLAY ─── */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(3px);
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ─── SIDEBAR PANEL ─── */
+  .profile-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 340px;
+    background: #fff;
+    z-index: 1000;
+    transform: translateX(110%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  }
+  .profile-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* SIDEBAR HEADER */
+  .sidebar-head {
+    background: #616e45;
+    padding: 28px 24px 22px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .sidebar-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .sidebar-close:hover { background: rgba(255,255,255,0.3); }
+
+  .sidebar-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    border: 3px solid rgba(255,255,255,0.4);
+  }
+  .sidebar-name {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .sidebar-tagline {
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+  }
+
+  /* ─── STATS ROW ─── */
+  .sidebar-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .stat-item {
+    padding: 14px 6px;
+    text-align: center;
+    border-right: 1px solid #f0f0f0;
+    cursor: default;
+    transition: background 0.15s;
+  }
+  .stat-item:hover { background: #f8f9f5; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-size: 17px;
+    font-weight: 700;
+    color: #333;
+    display: block;
+  }
+  .stat-label {
+    font-size: 9.5px;
+    color: #aaa;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  /* ─── SCROLLABLE BODY ─── */
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+  }
+  .sidebar-body::-webkit-scrollbar { width: 4px; }
+  .sidebar-body::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 4px; }
+
+  .sidebar-section { border-bottom: 1px solid #f5f5f5; }
+  .sidebar-section-title {
+    padding: 16px 24px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+
+  /* ─── NAV LINKS ─── */
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 24px;
+    color: #444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition:  0.15s, color 0.15s, border-left-color 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-nav a:hover {
+    background: #f8f9f5;
+    color: #616e45;
+    border-left-color: #616e45;
+  }
+  .sidebar-nav a .nav-icon { width: 20px; text-align: center; font-size: 15px; opacity: 0.8; }
+  .sidebar-nav a .nav-badge {
+    margin-left: auto;
+    background: #616e45;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  /* ─── WALLET STRIP ─── */
+  .wallet-strip {
+    margin: 10px 16px 16px;
+    background: linear-gradient(120deg, #616e45, #8a9c60);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+  }
+  .wallet-strip .wlabel { font-size: 11px; opacity: 0.8; margin-bottom: 2px; }
+  .wallet-strip .wamt  { font-size: 22px; font-weight: 700; }
+  .wallet-strip .wadd {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .wallet-strip .wadd:hover { background: rgba(255,255,255,0.35); }
+
+  /* ─── EARNINGS STRIP ─── */
+  .earnings-strip {
+    margin: 0 16px 16px;
+    background: #f8f9f5;
+    border: 1px solid #e0e6d0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .earnings-strip .elabel { font-size: 11px; color: #888; }
+  .earnings-strip .eamt  { font-size: 20px; font-weight: 700; color: #616e45; }
+  .earnings-strip .eicon { font-size: 28px; opacity: 0.5; }
+
+  /* ─── LOGOUT ─── */
+  .sidebar-logout {
+    padding: 14px 20px;
+    border-top: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .sidebar-logout a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e05252;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: 0.15s;
+  }
+  .sidebar-logout a:hover { background: #fff0f0; }
+
+  /* ─── PROFILE TRIGGER in navbar ─── */
+  .profile-trigger-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+    padding: 0;
+  }
+  .avatar-mini {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #616e45;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<!-- ─── OVERLAY ─── -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ─── PROFILE SIDEBAR ─── -->
+<div class="profile-sidebar" id="profileSidebar">
+
+  <!-- HEAD -->
+  <div class="sidebar-head">
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+    <div class="sidebar-avatar">
+      <%= user.name.charAt(0).toUpperCase() %>
+    </div>
+    <p class="sidebar-name"><%= user.name %></p>
+    <p class="sidebar-tagline">Welcome back 👋</p>
+  </div>
+
+  <!-- STATS ROW: uses wallet, activeRentals, listings, earnings from controller -->
+  <div class="sidebar-stats">
+    <div class="stat-item">
+      <span class="stat-num">₹<%= user.wallet %></span>
+      <div class="stat-label">Wallet</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num"><%= user.activeRentals %></span>
+      <div class="stat-label">Active Rentals</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num"><%= user.listings %></span>
+      <div class="stat-label">My Listings</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">₹<%= user.earnings %></span>
+      <div class="stat-label">Earnings</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="sidebar-body">
+
+    <!-- WALLET -->
+    <div class="sidebar-section" style="padding: 14px 0 4px;">
+      <div class="sidebar-section-title">Wallet</div>
+      <div class="wallet-strip">
+        <div>
+          <div class="wlabel">Available Balance</div>
+          <div class="wamt">₹<%= user.wallet %></div>
+        </div>
+        <button class="wadd" onclick="window.location.href='/user/wallet'">Add Money</button>
+      </div>
+    </div>
+
+    <!-- EARNINGS -->
+    <div class="sidebar-section" style="padding: 0 0 4px;">
+      <div class="sidebar-section-title">Total Earnings</div>
+      <div class="earnings-strip">
+        <div>
+          <div class="elabel">From your listings</div>
+          <div class="eamt">₹<%= user.earnings %></div>
+        </div>
+        <div class="eicon">📈</div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">My Account</div>
+      <nav class="sidebar-nav">
+        <a href="/user/profile">
+          <span class="nav-icon">👤</span> Personal Info
+        </a>
+        <a href="/user/rentals">
+          <span class="nav-icon">🛍️</span> Active Rentals
+          <% if (user.activeRentals > 0) { %>
+            <span class="nav-badge"><%= user.activeRentals %></span>
+          <% } %>
+        </a>
+        <a href="/user/wishlist">
+          <span class="nav-icon">♡</span> My Wishlist
+        </a>
+        <a href="/user/listings">
+          <span class="nav-icon">🏷️</span> My Listings
+          <% if (user.listings > 0) { %>
+            <span class="nav-badge"><%= user.listings %></span>
+          <% } %>
+        </a>
+        <a href="/user/wallet">
+          <span class="nav-icon">💳</span> Wallet
+        </a>
+        <a href="/user/kyc">
+          <span class="nav-icon">📋</span> KYC Status
+        </a>
+      </nav>
+    </div>
+
+  </div><!-- /sidebar-body -->
+
+  <!-- LOGOUT -->
+  <div class="sidebar-logout">
+    <a href="/logout">
+      <span>↩</span> Logout
+    </a>
+  </div>
+
+</div><!-- /profile-sidebar -->
+
+
+<!-- ─── HOME PAGE (same collections as before) ─── -->
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <!-- Personalised greeting in hero -->
+      <h1>RENT, EARN & SUSTAIN</h1>
+      <p style="color:rgba(255,255,255,0.85); font-size:14px; margin-top:6px;">
+        Welcome back, <strong><%= user.name %></strong> 👋
+      </p>
+      <button class="primary-btn"
+        style="background:white; border:none; padding:8px 15px; border-radius:5px;
+               margin-top:12px; font-weight:bold; color:#616e45; font-size:12px;">
+        BUY RENTALS
+      </button>
+      <!-- Quick profile trigger inside hero too -->
+      <button onclick="openSidebar()"
+        style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.4);
+               color:#fff; padding:8px 16px; border-radius:5px; margin-top:12px;
+               margin-left:8px; font-size:12px; font-weight:600; cursor:pointer;">
+        👤 My Account
+      </button>
+    </div>
+  </section>
+
+  <%
+    const collections = {
+      "For Her":         ["Lahenga","Sarees","Sharara","Co-ord-sets","Cocktail-Dresses","Suits","Kurta-set"],
+      "For Him":         ["Sherwani","Tuxedo","Kurta-set","2-Piece-Suits","3-Piece-Suits","Blazers","Sadri"],
+      "Choose by Event": ["Mehendi","Haldi","Cocktail-Party","Engagement","Wedding","Anniversary","Airport","Concert","Baby-Shower"]
+    };
+  %>
+
+  <% for (const [title, items] of Object.entries(collections)) { %>
+    <div class="section-container">
+      <h2 class="section-title"><%= title %></h2>
+      <div class="slider-wrapper">
+        <button class="slide-btn prev" onclick="scrollSlider(this, -1)">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="cards-slider">
+          <% items.forEach(name => { %>
+            <div class="card">
+              <div class="card-img-container">
+                <img src="/pictures/<%= name %>.jpg" alt="<%= name %>"
+                     onerror="this.src='/pictures/placeholder.jpg'">
+              </div>
+              <h3><%= name.replace(/-/g,' ') %></h3>
+              <a href="/preloved/category/<%= name %>" style="text-decoration:none;">
+                <button class="view-btn">View Collection</button>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+        <button class="slide-btn next" onclick="scrollSlider(this, 1)">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  <% } %>
+</main>
+
+
+<script>
+  /* ─── SIDEBAR ─── */
+  function openSidebar() {
+    document.getElementById('profileSidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('profileSidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+
+  /* ─── SLIDERS ─── */
+  function scrollSlider(button, direction) {
+    const slider = direction === 1
+      ? button.previousElementSibling
+      : button.nextElementSibling;
+    slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+  }
+</script>
+
+<%- include('partials/footer') %>

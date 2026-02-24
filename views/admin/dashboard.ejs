@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Rental Admin Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <%- include("partials/styles") %>
+</head>
+
+<body>
+
+  <%- include("partials/sidebar") %>
+
+  <div class="content">
+
+    <%- include("partials/topbar") %>
+
+    <!-- Sections -->
+    <%- include("partials/section-dashboard") %>
+    <%- include("partials/section-inventory") %>
+    <%- include("partials/section-rentals") %>
+    <%- include("partials/section-users",{ users, activeTab }) %>
+    <%- include("partials/section-finance") %>
+    <%- include("partials/section-donations") %>
+
+  </div>
+
+  <!-- Modals -->
+
+  <%- include("partials/modal-donation") %>
+
+  <%- include("partials/scripts") %>
+
+</body>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    let hash = window.location.hash;
+
+    if (!hash || hash === "#") hash = "#dashboard-section";
+
+    // map short hashes to full ids
+    const map = {
+      "#dashboard": "#dashboard-section",
+      "#inventory": "#inventory-section",
+      "#rentals": "#rentals-section",
+      "#users": "#users-section",
+      "#finance": "#finance-section",
+      "#donations": "#donations-section",
+    };
+
+    if (map[hash]) hash = map[hash];
+
+    document.querySelectorAll(".section-view").forEach(sec => sec.classList.add("d-none"));
+
+    const target = document.querySelector(hash);
+    if (target) target.classList.remove("d-none");
+  });
+</script>
+
+
+
+</html>
+
+

@@ -1,0 +1,119 @@
+<div id="users-section" class="section-view <%= activeTab === 'users' ? '' : 'd-none' %>">
+  <h3>User Management & KYC</h3>
+
+  <div class="table-container mt-3">
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3">
+
+      
+      <!-- All -->
+      <li class="nav-item">
+        <a href="?tab=users"
+           class="nav-link <%= activeTab === 'users' ? 'active' : '' %>">
+           All Users
+        </a>
+      </li>
+<!-- Pending -->
+<li class="nav-item">
+  <a href="?tab=pending"
+     class="nav-link <%= activeTab === 'pending' ? 'active' : '' %>">
+     Pending Verification
+  </a>
+</li>
+
+    </ul>
+
+
+    <!-- Table -->
+    <table class="table table-hover align-middle">
+
+      <thead class="table-light">
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Doc Proof</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+
+      <tbody>
+
+      <% 
+      let filteredUsers = [];
+
+      if(activeTab === "pending"){
+        filteredUsers = users.filter(u=>u.kyc_status==="Pending");
+      } else {
+        filteredUsers = users;
+      }
+      %>
+
+
+      <% if(filteredUsers.length === 0){ %>
+        <tr>
+          <td colspan="6" class="text-center text-muted">
+            No users found
+          </td>
+        </tr>
+      <% } %>
+
+
+      <% filteredUsers.forEach(user => { %>
+
+        <tr>
+
+          <td>#<%= user._id.toString().slice(-5) %></td>
+
+          <td>
+            <div class="d-flex align-items-center gap-2">
+
+              <img src="<%= user.profilePic || 'https://via.placeholder.com/40' %>"
+                   width="40" height="40" class="rounded-circle">
+
+              <span><a href="admin/user-details/<%= user._id %>"><%= user.name %></a></span>
+
+            </div>
+          </td>
+
+          <td><%= user.phone || "Not Submitted" %></td>
+          <td><%= user.email|| "Not Submitted" %></td>
+
+          <td>
+            <span class="badge bg-<%= user.kyc_status === 'Completed' ? 'success' : 'warning' %>">
+              <%= user.kyc_status || "Pending" %>
+            </span>
+          </td>
+
+          <td>
+            <% if(user.aadhaar_no){ %>
+              <button class="btn btn-sm btn-outline-primary">View</button>
+            <% } else { %>
+              <span class="text-muted">No Document</span>
+            <% } %>
+          </td>
+
+          <td>
+
+            <a href="admin/user-details/<%= user._id %>" class="btn btn-sm btn-info">
+              View
+            </a>
+
+            <% if(user.kyc_status==="Pending"){ %>
+              <button class="btn btn-sm btn-success">Approve</button>
+            <% } %>
+
+          </td>
+
+        </tr>
+
+      <% }) %>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>

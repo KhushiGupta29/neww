@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Preloved</title>
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+    
+    body {
+        background-color: #fdecc2;
+        min-height: 100vh;
+    }
+    
+    /* header*/
+    .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            background:#5c6e31;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Georgia', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+
+.navbar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #ffffff;
+}
+nav > a:hover {
+    
+    text-decoration: underline;
+}
+    
+    /* Signup Section */
+    .signup-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+    }
+    
+    .signup-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .signup-card h2 {
+        color: #0c4b1f;
+        margin-bottom: 8px;
+    }
+    
+    .signup-card p {
+        color: #666;
+        margin-bottom: 25px;
+    }
+    
+    /* Inputs */
+    .input-group {
+        margin-bottom: 18px;
+    }
+    
+    .input-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #333;
+    }
+    
+    .input-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+    
+    .input-group input:focus {
+        border-color: #0c4b1f;
+    }
+    
+    /* Terms */
+    .terms {
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+    
+    .terms input {
+        margin-right: 8px;
+    }
+    
+    .terms a {
+        color: #0c4b1f;
+        text-decoration: none;
+    }
+    
+    .terms a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Button */
+    .signup-btn {
+        width: 100%;
+        padding: 14px;
+        background-color: #5c6e31;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    
+    .signup-btn:hover {
+        background-color: #093a17;
+    }
+    
+    /* Login text */
+    .login-text {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+    
+    .login-text a {
+        color: #0c4b1f;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .login-text a:hover {
+        text-decoration: underline;
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="brand">
+                <i class="fa-solid fa-leaf"></i> preloved.
+            </div>
+         
+             <nav>
+               
+                <a href="/preloved/home">Home</a>
+               
+                
+            </nav>
+           
+        </div>
+    </header>
+
+    <!-- Signup Section -->
+    <section class="signup-section">
+        <div class="signup-card">
+            <h2>Create Your Account </h2>
+            <p>Join the sustainable fashion movement</p>
+
+            <form>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="number" placeholder="Enter your number" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="/preloved/login">Login</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us| PRELOVED </title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#fdeac1;
+  color:#333;
+  line-height:1.6;
+}
+
+/* HERO */
+.hero{
+
+
+  height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  background:linear-gradient(to bottom,#fff,#faf7f5);
+}
+
+.hero h1{
+  font-size:3rem;
+}
+
+.hero p{
+  margin-top:10px;
+  color:#666;
+  font-size:1.1rem;
+}
+
+/* SECTION */
+.section{
+  max-width:1100px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+.section h2{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+.section p{
+  color:#555;
+}
+
+/* STORY */
+.story-box{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.story-box:hover{
+  transform:translateY(-5px);
+}
+
+.hidden-text{
+  display:none;
+  margin-top:15px;
+  color:#444;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.stat{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.stat h3{
+  font-size:2.5rem;
+  color:#111;
+}
+
+.stat p{
+  color:#666;
+}
+
+/* VALUES */
+.values{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+
+.value-card{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.value-card:hover{
+  transform:translateY(-6px);
+}
+
+.value-card h3{
+  margin-bottom:10px;
+}
+
+/* TIMELINE */
+.timeline{
+  position:relative;
+  margin-top:40px;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:20px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#ddd;
+}
+
+.step{
+  margin-left:60px;
+  margin-bottom:30px;
+}
+
+.step span{
+  font-weight:600;
+}
+
+/* CTA */
+.cta{
+  background:#53657e;
+  color:#fff;
+  text-align:center;
+  padding:60px 20px;
+  margin-top:80px;
+}
+
+.cta h2{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.cta button{
+  margin-top:20px;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:#5c6e31;
+  color:#ffffff;
+  font-size:1rem;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+  <%- include("partials/header") %>
+<!-- HERO -->
+<section class="hero">
+  <div>
+  
+    <h1>Redefining Fashion, Together</h1>
+    <p>Rent. Reuse. Repeat. ♻️</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <h2>Our Story</h2>
+  <div class="story-box" onclick="toggleStory()">
+    <p>
+      We started with a simple belief — great fashion shouldn’t be worn once.
+      <strong>(Click to read more)</strong>
+    </p>
+    <p class="hidden-text" id="storyText">
+      Our platform connects people who want to rent out their outfits with those
+      who love styling something new without overbuying. We’re here to make
+      fashion affordable, sustainable, and exciting.
+    </p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <h2>Our Impact</h2>
+  <div class="stats">
+    <div class="stat">
+      <h3 class="counter" data-target="1200">0</h3>
+      <p>Outfits Shared</p>
+    </div>
+    <div class="stat">
+      <h3 class="counter" data-target="850">0</h3>
+      <p>Happy Renters</p>
+    </div>
+    <div class="stat">
+      <h3 class="counter" data-target="95">0</h3>
+      <p>% Waste Reduced</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+  <h2>Our Values</h2>
+  <div class="values">
+    <div class="value-card">
+      <h3>Sustainability</h3>
+      <p>Reducing fashion waste, one outfit at a time.</p>
+    </div>
+    <div class="value-card">
+      <h3>Community</h3>
+      <p>Built on trust, sharing, and style.</p>
+    </div>
+    <div class="value-card">
+      <h3>Affordability</h3>
+      <p>Luxury looks without luxury prices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section">
+  <h2>Our Journey</h2>
+  <div class="timeline">
+    <div class="step"><span>2024</span> — Idea born</div>
+    <div class="step"><span>2025</span> — Platform launched</div>
+    <div class="step"><span>2026</span> — Growing sustainable fashion community</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Join the Movement</h2>
+  <p>Because fashion should be shared, not wasted.</p>
+  <button>Start Renting</button>
+</section>
+
+<script>
+function toggleStory(){
+  const text=document.getElementById("storyText");
+  text.style.display = text.style.display==="block" ? "none" : "block";
+}
+
+/* Counter Animation */
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+  let target=+counter.getAttribute('data-target');
+  let count=0;
+  let speed=target/100;
+
+  const update=()=>{
+    if(count<target){
+      count+=speed;
+      counter.innerText=Math.ceil(count);
+      setTimeout(update,20);
+    } else {
+      counter.innerText=target;
+    }
+  }
+  update();
+});
+</script>
+<%- include("partials/footer") %>
+
+
+
+
+
+
+</body>
+</html>

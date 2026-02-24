@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preloved | <%= item.title %></title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+--olive:#6f7c4f;
+--cream:#e8d6b0;
+--text:#2d2d2d;
+--light:#777;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--cream);}
+
+.container{
+max-width:1200px;
+margin:40px auto;
+padding:20px;
+}
+
+.product-layout{
+display:grid;
+grid-template-columns:100px 1fr 1fr;
+gap:30px;
+align-items:start;
+}
+
+/* LEFT THUMBNAILS */
+.thumb-column{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.thumb{
+width:90px;
+height:110px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+border:2px solid transparent;
+transition:.3s;
+}
+
+.thumb:hover{
+border-color:var(--olive);
+}
+
+/* MAIN IMAGE */
+.main-image{
+border-radius:20px;
+overflow:hidden;
+height:600px;
+background:#ddd;
+}
+
+.main-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* RIGHT SIDE DETAILS */
+.details{
+padding:20px;
+}
+
+.tag{
+font-size:12px;
+letter-spacing:2px;
+color:#777;
+margin-bottom:10px;
+}
+
+.title{
+font-size:36px;
+font-weight:600;
+margin-bottom:10px;
+color:var(--text);
+}
+
+.price{
+font-size:28px;
+font-weight:700;
+margin:15px 0;
+}
+
+.desc{
+color:#555;
+margin-bottom:25px;
+}
+
+.size-label{
+font-weight:600;
+margin-bottom:10px;
+display:block;
+}
+
+.size-options{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+.size-btn{
+padding:10px 18px;
+border-radius:8px;
+border:1px solid #ddd;
+background:#f7f7f7;
+cursor:pointer;
+font-weight:500;
+}
+
+.size-btn.active{
+background:var(--olive);
+color:white;
+border:none;
+}
+
+.confirm-btn{
+background:var(--olive);
+color:white;
+padding:18px;
+border:none;
+border-radius:40px;
+font-size:16px;
+font-weight:600;
+width:80%;
+cursor:pointer;
+transition:.3s;
+}
+
+.confirm-btn:hover{
+background:#5e6b42;
+}
+
+.wishlist{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:55px;
+height:55px;
+border-radius:50%;
+background:white;
+margin-left:15px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.meta-info{
+margin-top:20px;
+color:#666;
+font-size:14px;
+}
+
+/* RELATED
+.related{
+margin-top:80px;
+}
+
+.related h3{
+margin-bottom:25px;
+font-size:22px;
+}
+
+.related-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.related-card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.related-card:hover{
+transform:translateY(-8px);
+}
+
+.related-card img{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+
+.related-content{
+padding:15px;
+}
+
+.related-title{
+font-weight:600;
+margin-bottom:5px;
+}
+
+.related-price{
+color:#555;
+} */
+
+/* RELATED SECTION */
+
+.related-section{
+    margin-top:90px;
+}
+
+.related-heading{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:25px;
+    color:#2d2d2d;
+}
+
+/* Horizontal scroll container */
+.related-scroll{
+    display:flex;
+    gap:25px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding-bottom:10px;
+}
+
+/* Hide scrollbar (clean look) */
+.related-scroll::-webkit-scrollbar{
+    height:6px;
+}
+
+.related-scroll::-webkit-scrollbar-thumb{
+    background:#ddd;
+    border-radius:10px;
+}
+
+.related-card{
+    min-width:260px;   /* Important for horizontal layout */
+    background:#ffffff;
+    border-radius:18px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s ease;
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    flex-shrink:0;   /* Prevent shrinking */
+}
+
+.related-card:hover{
+    transform:translateY(-8px);
+}
+
+.related-img{
+    height:320px;
+    overflow:hidden;
+}
+
+.related-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.related-info{
+    padding:15px;
+}
+
+.related-name{
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:5px;
+    color:#333;
+}
+
+.related-price{
+    font-size:13px;
+    color:#777;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+.product-layout{
+grid-template-columns:1fr;
+}
+.thumb-column{
+flex-direction:row;
+}
+}
+</style>
+</head>
+
+<body>
+
+<%- include("partials/header") %>
+
+<div class="container">
+
+<div class="product-layout">
+
+<!-- LEFT THUMBNAILS -->
+<div class="thumb-column">
+<% item.images.forEach(function(img){ %>
+<img src="<%= img %>" class="thumb" onclick="changeImage('<%= img %>')">
+<% }) %>
+</div>
+
+<!-- CENTER IMAGE -->
+<div class="main-image">
+<img id="mainImage" src="<%= item.images[0] %>">
+</div>
+
+<!-- RIGHT DETAILS -->
+<div class="details">
+
+<div class="tag">
+<%= item.sub_category.toUpperCase() %>
+</div>
+
+<div class="title">
+<%= item.title %>
+</div>
+
+<div class="price">
+₹<%= item.rentPerDay %> <span style="font-size:14px;color:#777;font-weight:400;">/ day rental</span>
+</div>
+
+<div class="desc">
+<%= item.description %>
+</div>
+
+<span class="size-label">Select Size</span>
+
+<div class="size-options">
+<% if(item.size){ %>
+<button class="size-btn active"><%= item.size %></button>
+<% } %>
+</div>
+
+<div style="display:flex;align-items:center;">
+<button class="confirm-btn">
+<i class="fa-solid fa-bag-shopping"></i> Confirm Rental
+</button>
+
+<div class="wishlist">
+<i class="fa-regular fa-heart"></i>
+</div>
+</div>
+
+<div class="meta-info">
+<p>✔ Free return within 24hrs</p>
+<p>✔ Secure deposit: ₹<%= item.security_amt %></p>
+<p>✔ Home delivery available</p>
+</div>
+
+</div>
+</div>
+
+<!-- RELATED SECTION -->
+<div class="related-section">
+
+     <h2 class="related-heading">You May Also Like</h2>
+ 
+     <div class="related-scroll">
+ 
+         <% if(related.length > 0){ %>
+ 
+             <% related.forEach(function(rel){ %>
+ 
+                 <div class="related-card"
+                      onclick="window.location.href='/preloved/listing/<%= rel._id %>'">
+ 
+                     <div class="related-img">
+                         <img src="<%= rel.images[0] %>" alt="<%= rel.title %>">
+                     </div>
+ 
+                     <div class="related-info">
+                         <div class="related-name">
+                             <%= rel.title %>
+                         </div>
+                         <div class="related-price">
+                             ₹<%= rel.rentPerDay %>/day
+                         </div>
+                     </div>
+ 
+                 </div>
+ 
+             <% }) %>
+ 
+         <% } %>
+ 
+     </div>
+ 
+ </div>
+
+</div>
+
+<script>
+function changeImage(src){
+document.getElementById("mainImage").src = src;
+}
+</script>
+
+<%- include("partials/footer") %>
+
+</body>
+</html>

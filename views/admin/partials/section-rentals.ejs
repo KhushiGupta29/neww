@@ -1,0 +1,57 @@
+ <div id="rentals-section" class="section-view d-none">
+    <h3>Rentals</h3>
+    <div class="table-container mt-3">
+      <p class="text-muted">This section can show all rentals list (active, completed, cancelled).</p>
+      <div class="row">
+        <% if (rentedListings.length === 0) { %>
+            <p class="text-muted text-center">
+                No outfits are currently rented.
+            </p>
+        <% } %>
+
+        <% rentedListings.forEach(listing => { %>
+            <div class="col-md-4 mb-4">
+                <div class="card position-relative h-100">
+
+                    <span class="badge bg-danger position-absolute top-0 end-0 m-2">
+                        Rented
+                    </span>
+
+                    <img 
+                        src="<%= listing.images?.[0] || '/images/default.jpg' %>" 
+                        class="card-img-top" 
+                        style=" height:600px; object-fit:cover;"
+                    >
+
+                    <div class="card-body">
+                        <h5 class="card-title"><%= listing.title %></h5>
+
+                        <p class="card-text mb-1">
+                            Category: <%= listing.category %>
+                        </p>
+
+                        <p class="card-text mb-1">
+                            Size: <%= listing.size %>
+                        </p>
+
+                        <p class="card-text fw-bold">
+                            ₹<%= listing.rentPerDay %> / day
+                        </p>
+
+                        <a 
+                          href="admin/listing/<%= listing._id %>" 
+                          class="btn btn-outline-dark btn-sm w-100">
+                          View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div> 
+  
+  </div> 
+  
+
+    
+
+</div>

@@ -1,0 +1,179 @@
+
+<%- include('partials/header') %>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>RENT, EARN & SUSTAIN</h1>
+            <button class="primary-btn" style="background:white; border:none; padding:8px 15px; border-radius:5px; margin-top:10px; font-weight:bold; color:#616e45; font-size:12px;">BUY RENTALS</button>
+        </div>
+    </section>
+
+    <% 
+      const collections = {
+        "For Her": ["Lahenga", "Sarees", "Sharara", "Co-ord-sets", "Cocktail-Dresses", "Suits", "Kurta-set"],
+        "For Him": ["Sherwani", "Tuxedo", "Kurta-set", "2-Piece-Suits", "3-Piece-Suits", "Blazers", "Sadri"],
+        "Choose by Event": ["Mehendi", "Haldi", "Cocktail-Party", "Engagement", "Wedding", "Anniversary", "Airport", "Concert", "Baby-Shower"]
+      };
+    %>
+
+    <% for (const [title, items] of Object.entries(collections)) { %>
+        <div class="section-container">
+            <h2 class="section-title"><%= title %></h2>
+            <div class="slider-wrapper">
+                <button class="slide-btn prev" onclick="scrollSlider(this, -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="cards-slider">
+                    <% items.forEach(name => { %>
+                        <div class="card">
+                            <div class="card-img-container">
+                                <img src="/pictures/<%= name %>.jpg" alt="<%= name %>">
+                            </div>
+                            <h3><%= name.replace(/-/g, ' ') %></h3>
+                            <a href="/preloved/category/<%= name %>" style="text-decoration: none;">
+                                <button class="view-btn">View Collection</button>
+                            </a>
+                        </div>
+                    <% }) %>
+                </div>
+
+                <button class="slide-btn next" onclick="scrollSlider(this, 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    <% } %>
+
+  <!-- <section class="donation-section">
+    <h2>Upcoming Donation Drives</h2>
+    <p class="subtitle">Support NGOs and be a part of the change 💖</p>
+
+    <div class="donation-cards">
+
+        <% if (donationDrives.length === 0) { %>
+            <p style="text-align:center;">No upcoming drives right now.</p>
+        <% } %>
+
+        <% donationDrives.forEach(drive => { %>
+            <div class="donation-card">
+
+                <h3><%= drive.title %></h3>
+
+                <% if (drive.description) { %>
+                    <p><%= drive.description %></p>
+                <% } %>
+
+                <p><strong>Date:</strong> 
+                    <%= new Date(drive.driveDate).toLocaleDateString("en-IN") %>
+                </p>
+
+                <% if (drive.location) { %>
+                    <p><strong>Location:</strong> <%= drive.location %></p>
+                <% } %>
+
+                <% if (drive.lastDateToRegister) { %>
+                    <p><strong>Register Before:</strong> 
+                        <%= new Date(drive.lastDateToRegister).toLocaleDateString("en-IN") %>
+                    </p>
+                <% } %>
+
+                <% if (drive.googleFormLink) { %>
+                    <a href="<%= drive.googleFormLink %>" target="_blank">
+                        <button class="donate-btn">Participate / Register</button>
+                    </a>
+                <% } %>
+
+            </div>
+        <% }) %>
+
+    </div>
+</section> -->
+<section class="donation-section">
+    <h2>Upcoming Donation Drives</h2>
+    <p class="subtitle">Support NGOs and be a part of the change 💖</p>
+
+    <div class="donation-cards">
+
+        <% if (donationDrives.length === 0) { %>
+            <p style="text-align:center;">No upcoming drives right now.</p>
+        <% } %>
+
+        <% donationDrives.forEach(drive => { %>
+            <div class="donation-card">
+
+                <h3><%= drive.title %></h3>
+
+                <p><%= drive.description %></p>
+
+                <p><strong>Date:</strong> 
+                    <%= new Date(drive.driveDate).toLocaleDateString("en-IN") %>
+                </p>
+
+                <p><strong>Location:</strong> <%= drive.location %></p>
+
+                <p class="countdown"
+                   data-date="<%= drive.driveDate.toISOString() %>">
+                   ⏳ Calculating...
+                </p>
+
+                <% if (drive.googleFormLink) { %>
+                    <a href="<%= drive.googleFormLink %>" target="_blank">
+                        <button class="donate-btn">Participate</button>
+                    </a>
+                <% } %>
+
+            </div>
+        <% }) %>
+
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a href="/preloved/donation-drives">
+            <button class="view-btn">View All Drives</button>
+        </a>
+    </div>
+
+</section>
+</main>
+
+<script>
+    function scrollSlider(button, direction) {
+        const slider = direction === 1 
+            ? button.previousElementSibling 
+            : button.nextElementSibling;
+            
+        slider.scrollBy({
+            left: direction * 300, 
+            behavior: 'smooth'
+        });
+    }
+
+
+
+function updateCountdowns() {
+    const countdownElements = document.querySelectorAll(".countdown");
+
+    countdownElements.forEach(el => {
+        const driveDate = new Date(el.dataset.date);
+        const today = new Date();
+
+        const diffTime = driveDate - today;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays > 0) {
+            el.innerHTML = "⏳ " + diffDays + " day(s) left";
+        } else if (diffDays === 0) {
+            el.innerHTML = "🔥 Happening Today!";
+        } else {
+            el.innerHTML = "✔ Completed";
+        }
+    });
+}
+
+updateCountdowns();
+
+</script>
+
+<%- include('partials/footer') %>

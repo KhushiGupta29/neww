@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Inventory | Admin Panel</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #f3f4f6;
+            --active-link: #2c3e50;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--active-link);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-main);
+            padding: 40px 20px;
+        }
+
+        .form-card {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            padding: 30px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 45px;
+            height: 45px;
+            background: #eef2ff;
+            color: var(--active-link);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-header-custom h2 { font-size: 1.4rem; font-weight: 800; margin: 0; }
+
+        .card-body-custom { padding: 30px; }
+
+        .section-divider {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--active-link);
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-divider::after { content: ""; flex: 1; height: 1px; background: #eef2ff; }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            background-color: #f9fafb;
+        }
+
+        .form-control:focus {
+            border-color: var(--active-link);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background-color: #fff;
+        }
+
+        .btn-dash {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary-dash { background: var(--active-link); color: white; border: none; }
+        .btn-primary-dash:hover { background: #a5a5ca; transform: translateY(-1px); }
+
+        /* Checkbox group styling */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .checkbox-group label:hover {
+            border-color: var(--active-link);
+            background: #eef2ff;
+        }
+
+        .checkbox-group input[type="checkbox"]:checked + span {
+            font-weight: 600;
+        }
+
+        .checkbox-group label:has(input:checked) {
+            border-color: var(--active-link);
+            background: #eef2ff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <div class="card-header-custom">
+            <div class="header-icon"><i class="fas fa-plus"></i></div>
+            <div>
+                <h2>Add New Outfit</h2>
+                <p class="text-muted small mb-0">Fill in the schema-required fields to update inventory</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-12 col-sm-12">
+                <div class="card-body-custom">
+                    <form action="/preloved/admin/listing" method="POST" enctype="multipart/form-data">
+
+                        <div class="section-divider">Primary Identification</div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Item ID (PK)</label>
+                                <input type="text" class="form-control" name="listing[itemId]" placeholder="Unique ID" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Outfit Title</label>
+                                <input type="text" class="form-control" name="listing[title]" placeholder="e.g. Traditional Banarasi Lehengha" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <label class="form-label">Description</label>
+                            <input type="textarea" class="form-control" name="listing[description]" placeholder="e.g. Get a beautiful and Traditional Banarasi Look">
+                        </div>
+
+                        <div class="section-divider">Outfit Specifications</div>
+                        <div class="row g-3">
+
+                            <!-- Category (multi-select checkboxes) -->
+                            <div class="col-md-12">
+                                <label class="form-label">Category</label>
+                                <div class="checkbox-group">
+                                    <% ["Ethnic","Western","Traditional","Indowestern","Partywear","Casual","Fancydress","Other"].forEach(opt => { %>
+                                        <label>
+                                            <input type="checkbox" name="category" value="<%= opt %>">
+                                            <span><%= opt %></span>
+                                        </label>
+                                    <% }) %>
+                                </div>
+                            </div>
+
+                            <!-- Occasion Type (multi-select checkboxes) -->
+                            <div class="col-md-12">
+                                <label class="form-label">Occasion Type</label>
+                                <div class="checkbox-group">
+                                    <% ["Wedding","Birthday","Festival","Mehandi","Sangeet","Date","Diwali","Other"].forEach(opt => { %>
+                                        <label>
+                                            <input type="checkbox" name="occasion_type" value="<%= opt %>">
+                                            <span><%= opt %></span>
+                                        </label>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            <!-- COLOR (multi-select checkboxes) -->
+                            <div class="col-md-12">
+                                <label class="form-label">Color</label>
+                                <div class="checkbox-group">
+                                    <% ["Red","Pink","Blue","Navy","Green","Yellow","Orange","Purple","Maroon",
+                                    "Gold","Silver","White","Black","Beige","Peach","Teal","Multicolor","Other"].forEach(opt => { %>
+                                        <label>
+                                            <input type="checkbox" name="color" value="<%= opt %>">
+                                            <span><%= opt %></span>
+                                        </label>
+                                    <% }) %>
+                                </div>
+                            </div>
+
+
+
+                                <div class="col-md-4">
+                                <label class="form-label">Sub Category</label>
+                                <select class="form-select" name="listing[sub_category]">
+                                    <option value="Lahenga">Lahenga</option>
+                                    <option value="Sarees">Sarees</option>
+                                    <option value="Sharara">Sharara</option>
+                                    <option value="Co-ord-sets">Co-ord-sets</option>
+                                    <option value="Cocktail-Dresses">Cocktail-Dresses</option>
+                                    <option value="Suits">Suits</option>
+                                    <option value="Sherwani">Sherwani</option>
+                                    <option value="Tuxedo">Tuxedo</option>
+                                    <option value="Kurta-set">Kurta-set</option>
+                                    <option value="2-Piece-Suits">2-Piece-Suits</option>
+                                    <option value="3-Piece-Suits">3-Piece-Suits</option>
+                                    <option value="Blazers">Blazers</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" name="listing[gender]">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Gender Neutral">Gender Neutral</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Size</label>
+                                <select class="form-select" name="listing[size]">
+                                    <option value="XS">Small (XS)</option>
+                                    <option value="S">Small (S)</option>
+                                    <option value="M">Medium (M)</option>
+                                    <option value="L">Large (L)</option>
+                                    <option value="XL">Extra Large (XL)</option>
+                                    <option value="Free Size">Free Size</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Material</label>
+                                <select class="form-select" name="listing[material]">
+                                    <option value="Silk">Silk</option>
+                                    <option value="Cotton">Cotton</option>
+                                    <option value="Velvet">Velvet</option>
+                                    <option value="Chiffon">Chiffon</option>
+                                    <option value="Gorgette">Gorgette</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="section-divider">Ownership & Pricing</div>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Owner Type</label>
+                                <select class="form-select" name="listing[owner_type]">
+                                    <option value="Store">Store Owned</option>
+                                    <option value="User">User Owned (Renter)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Store ID (FK)</label>
+                                <input type="text" class="form-control" name="listing[store_id]" placeholder="Assigned Store ID" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Owner ID (FK)</label>
+                                <input type="text" class="form-control" name="listing[owner]" placeholder="User ID">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Rent Per Day (₹)</label>
+                                <input type="number" class="form-control" name="listing[rentPerDay]" placeholder="0.00" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Security Amount (₹)</label>
+                                <input type="number" class="form-control" name="listing[security_amt]" placeholder="Refundable Deposit" required>
+                            </div>
+                        </div>
+
+                        <div class="section-divider">Assets & Status</div>
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Images</label>
+                                <input type="file" name="images" multiple accept="image/*" onchange="previewImages(event)">
+                                <small id="fileCount" class="text-muted d-block mt-1">0 file(s) selected</small>
+                                <div id="previewContainer" class="mt-3 d-flex flex-wrap gap-2"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" name="listing[status]">
+                                    <option value="Available">Available</option>
+                                    <option value="Rented">Rented</option>
+                                    <option value="Maintenance">Under Maintenance</option>
+                                    <option value="Removed">Removed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="created_date" value="<%= new Date() %>">
+                        <input type="hidden" name="times_rented_out" value="0">
+                        <br>
+
+                        <div class="d-flex gap-3 mt-5 mb-5">
+                            <a href="/admin" class="btn btn-light border w-100 btn-dash text-decoration-none text-center">Cancel</a>
+                            <button type="submit" class="btn btn-primary-dash w-100 btn-dash">Save to Database</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFiles = [];
+
+        function previewImages(event) {
+            const newFiles = Array.from(event.target.files);
+            selectedFiles = [...selectedFiles, ...newFiles];
+            updateInputFiles();
+            renderPreviews();
+        }
+
+        function renderPreviews() {
+            const container = document.getElementById("previewContainer");
+            container.innerHTML = "";
+
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    const wrapper = document.createElement("div");
+                    wrapper.style.position = "relative";
+                    wrapper.dataset.index = index;
+
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+                    img.style.cssText = "width:90px;height:90px;object-fit:cover;border-radius:10px;border:1px solid #ddd;";
+
+                    const removeBtn = document.createElement("button");
+                    removeBtn.innerHTML = "✕";
+                    removeBtn.type = "button";
+                    removeBtn.dataset.index = index;
+                    removeBtn.style.cssText = `
+                        position:absolute; top:-8px; right:-8px;
+                        background:red; color:white; border:none;
+                        border-radius:50%; width:22px; height:22px; cursor:pointer; font-size:12px;
+                    `;
+
+                    removeBtn.addEventListener("click", function () {
+                        const i = parseInt(this.dataset.index);
+                        selectedFiles.splice(i, 1);
+                        updateInputFiles();
+                        renderPreviews();
+                    });
+
+                    wrapper.appendChild(img);
+                    wrapper.appendChild(removeBtn);
+                    container.appendChild(wrapper);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            const countEl = document.getElementById("fileCount");
+            if (countEl) countEl.textContent = `${selectedFiles.length} file(s) selected`;
+        }
+
+        function updateInputFiles() {
+            const input = document.querySelector('input[name="images"]');
+            const dt = new DataTransfer();
+            selectedFiles.forEach(file => dt.items.add(file));
+            input.files = dt.files;
+        }
+    </script>
+</body>
+</html>
+
+
+
+          
+           
+    
+            
+    
+       

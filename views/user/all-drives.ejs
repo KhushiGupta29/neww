@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<section class="donation-section">
+    <h2>All Donation Drives</h2>
+
+    <div class="donation-cards">
+        <% drives.forEach(drive => { %>
+            <div class="donation-card">
+
+                <h3><%= drive.title %></h3>
+
+                <p><%= drive.description %></p>
+
+                <p><strong>Date:</strong> 
+                    <%= new Date(drive.driveDate).toLocaleDateString("en-IN") %>
+                </p>
+
+                <p><strong>Status:</strong> 
+                    <%= drive.status %>
+                </p>
+
+                <% if (drive.googleFormLink) { %>
+                    <a href="<%= drive.googleFormLink %>" target="_blank">
+                        <button class="donate-btn">Participate</button>
+                    </a>
+                <% } %>
+
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

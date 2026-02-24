@@ -1,0 +1,63 @@
+<div id="inventory-section" class="section-view d-none">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Outfit Inventory</h3>
+    <form action="/preloved/admin/new">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+      <i class="fas fa-plus"></i> Add Outfit
+    </button>
+  </form>
+  </div>
+
+  <div class="table-container">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Item ID</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Rent/Day</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% for (let listing of allListings) { %>
+          <tr>
+            
+            <td><%= listing.itemId %></td>
+            <td>
+              <img src="<%= listing.images[0] %>" width="40" height="40" class="rounded">
+            </td>
+
+            <td><a href="admin/listing/<%= listing._id %>"> <%= listing.title %></a></td>
+            <td><%= listing.category %></td>
+            <td>₹<%= listing.rentPerDay %></td>
+
+            <td>
+              <span class="badge bg-info text-dark"><%= listing.status %></span>
+            </td>
+
+            <td>
+              <!-- <button class="btn btn-sm btn-outline-primary" ><i class="fas fa-edit"></i></button> -->
+              <a href="admin/listing/<%= listing._id %>/edit" class="btn btn-sm btn-outline-primary">
+                <i class="fas fa-edit"></i>
+              </a>
+              <form action="admin/listing/<%= listing._id %>?_method=DELETE" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this outfit?')" style="display:inline;">
+            <button class="btn btn-sm btn-outline-danger" type="submit">
+              <i class="fas fa-trash"></i>
+            </button>
+          </form>              
+              <!-- <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button> -->
+              <button class="btn btn-sm btn-outline-warning" title="Reclaim Outfit">
+                <i class="fas fa-box-open"></i>
+              </button>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

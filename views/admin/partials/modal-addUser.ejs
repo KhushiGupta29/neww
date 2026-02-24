@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Inventory | Admin Panel</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #f3f4f6;
+            --active-link: #2c3e50;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--active-link);
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-main);
+            padding: 40px 20px;
+        }
+
+        .form-card {
+            background: white;
+            width: 100%;
+            max-width: 800px; /* Wider to accommodate side-by-side fields */
+            margin: 0 auto;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            padding: 30px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            width: 45px;
+            height: 45px;
+            background: #eef2ff;
+            color: var(--active-link);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-header-custom h2 { font-size: 1.4rem; font-weight: 800; margin: 0; }
+
+        .card-body-custom { padding: 30px; }
+
+        .section-divider {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--active-link);
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-divider::after { content: ""; flex: 1; height: 1px; background: #eef2ff; }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            background-color: #f9fafb;
+        }
+
+        .form-control:focus {
+            border-color: var(--active-link);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background-color: #fff;
+        }
+
+        .btn-dash {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary-dash { background: var(--active-link); color: white; border: none; }
+        .btn-primary-dash:hover { background: #4338ca; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <div class="card-header-custom">
+            <div class="header-icon"><i class="fas fa-plus"></i></div>
+            <div>
+                <h2>Add New User</h2>
+                <p class="text-muted small mb-0">Fill in the schema-required fields to add users</p>
+            </div>
+        </div>
+
+        <div class="card-body-custom">
+            <form action="/admin/user-added" method="POST">
+                
+                <div class="section-divider">Primary Identification</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" name="user[name]" placeholder="Enter Name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile No.</label>
+                        <input type="text" class="form-control" name="user[phone]" placeholder="Enter 10-Digit Mobile Number " required>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Email</label>
+                        <input type="text" class="form-control" name="user[email]" placeholder="e.g. abcd123@gmail.com" required>
+                    </div>
+                </div>
+
+                <input type="hidden" name="join_date" value="<%= new Date() %>">
+             
+
+                <div class="d-flex gap-3 mt-5">
+                    <a href="/admin" class="btn btn-light border w-100 btn-dash text-decoration-none text-center">Cancel</a>
+                    <button type="submit" class="btn btn-primary-dash w-100 btn-dash">Save to Database</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

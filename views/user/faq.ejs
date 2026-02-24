@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQs | PRELOVED </title>
+  
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+    <style>
+        *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family:'Poppins',sans-serif;
+        }
+        
+        body{
+          background:#fdeac1;
+          color:#333;
+        }
+        
+        /* HERO */
+        .hero{
+          text-align:center;
+          padding:70px 20px 40px;
+        }
+        
+        .hero h1{
+          font-size:2.5rem;
+        }
+        
+        .hero p{
+          margin-top:10px;
+          color:#666;
+        }
+        
+        /* FAQ */
+        .faq-container{
+          max-width:900px;
+          margin:0 auto 80px;
+          padding:0 20px;
+        }
+        
+        .faq-item{
+          background:#fff;
+          border-radius:18px;
+          margin-bottom:15px;
+          box-shadow:0 10px 25px rgba(0,0,0,0.08);
+          overflow:hidden;
+          cursor:pointer;
+        }
+        
+        .faq-question{
+          padding:20px 25px;
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+        }
+        
+        .faq-question h3{
+          font-size:1rem;
+          font-weight:500;
+        }
+        
+        .faq-question span{
+          font-size:1.5rem;
+          transition:0.3s;
+        }
+        
+        .faq-answer{
+          max-height:0;
+          overflow:hidden;
+          transition:max-height 0.4s ease;
+          padding:0 25px;
+        }
+        
+        .faq-answer p{
+          padding:15px 0 20px;
+          font-size:0.95rem;
+          color:#555;
+        }
+        
+        .faq-item.active .faq-answer{
+          max-height:200px;
+        }
+        
+        .faq-item.active .faq-question span{
+          transform:rotate(45deg);
+        }
+        
+        /* CTA */
+        .cta{
+          text-align:center;
+          padding:60px 20px;
+          background:#53657e;
+          color:#fff;
+        }
+        
+        .cta h2{
+          font-size:2rem;
+        }
+        
+        .cta p{
+          margin-top:10px;
+          color:#ccc;
+        }
+        
+        .cta button{
+          margin-top:20px;
+          padding:14px 30px;
+          border:none;
+          border-radius:30px;
+          background:#fff;
+          color:#111;
+          font-size:1rem;
+          cursor:pointer;
+        }
+        </style>
+        </head>
+        
+        <body>
+         <!-- NAVBAR -->
+    <%- include("partials/header") %>
+        <!-- HERO -->
+        <section class="hero">
+          <h1>Frequently Asked Questions</h1>
+          <p>Everything you need to know before renting or listing</p>
+        </section>
+        
+        <!-- FAQ -->
+        <section class="faq-container">
+        
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How does renting clothes work?</h3>
+              <span>+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Browse outfits, select your rental dates, place an order, wear the outfit,
+                and return it after use. Simple and hassle-free.
+              </p>
+            </div>
+          </div>
+        
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Is it safe to rent my clothes?</h3>
+              <span>+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes. We verify users, ensure secure payments, and handle damage protection
+                to keep your clothes safe.
+              </p>
+            </div>
+          </div>
+        
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What if the clothes don’t fit me?</h3>
+              <span>+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Size details are clearly mentioned on each listing. In case of issues,
+                our support team is here to help.
+              </p>
+            </div>
+          </div>
+        
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How do I earn money by listing clothes?</h3>
+              <span>+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Upload your outfit, set a rental price, and earn whenever someone rents it.
+              </p>
+            </div>
+          </div>
+        
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Who is responsible for cleaning?</h3>
+              <span>+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Clothes are professionally cleaned after every rental to ensure hygiene
+                and quality.
+              </p>
+            </div>
+          </div>
+        
+        </section>
+        
+        <!-- CTA -->
+        <section class="cta">
+          <h2>Still Have Questions?</h2>
+          <p>Our support team is always here to help.</p>
+          <button>Contact Us</button>
+        </section>
+        
+        <script>
+        document.querySelectorAll('.faq-item').forEach(item=>{
+          item.addEventListener('click',()=>{
+            item.classList.toggle('active');
+          });
+        });
+        </script>
+        
+    
+
+   
+
+    <%- include("partials/footer") %>
+
+
+
+
+
+</body>
+</html>
